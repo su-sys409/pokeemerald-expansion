@@ -3682,16 +3682,14 @@ u8 AtkCanceller_UnableToUseMove(u32 moveType)
             if (gMovesInfo[gCurrentMove].effect == EFFECT_MULTI_HIT)
             {
                 u32 ability = GetBattlerAbility(gBattlerAttacker);
+				u32 species = gBattleMons[gBattlerAttacker].species;
 
-                if (ability == ABILITY_SKILL_LINK)
+                if (gCurrentMove == MOVE_METEOR_MASH
+                            && (species == SPECIES_METAGROSS || species == SPECIES_METAGROSS_MEGA))
                 {
                     gMultiHitCounter = 5;
                 }
-				
-                u32 species = gBattleMons[gBattlerAttacker].species;
-
-                else if (gCurrentMove == MOVE_METEOR_MASH
-                            && (species == SPECIES_METAGROSS || species == SPECIES_METAGROSS_MEGA))
+                else if (ability == ABILITY_SKILL_LINK)
                 {
                     gMultiHitCounter = 5;
                 }
