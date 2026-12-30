@@ -7849,8 +7849,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_DYNAMAX] =
             .chance = 20,
         },
 		{
-			.moveEffect=MOVE_EFFECT_FLINCH
-			.chance=15}
+			.moveEffect = MOVE_EFFECT_FLINCH,
+			.chance = 15,
+		},
 												),
         .contestEffect = CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
         .contestCategory = CONTEST_CATEGORY_COOL,
