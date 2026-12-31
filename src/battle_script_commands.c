@@ -17541,3 +17541,5 @@ void BS_RemoveTerrain(void)
     RemoveAllTerrains();
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
+
+    
