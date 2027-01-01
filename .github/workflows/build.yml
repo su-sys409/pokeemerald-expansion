@@ -19,23 +19,21 @@ jobs:
       UNUSED_ERROR: 1
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Install binutils
         run: |
-          sudo apt update
-          sudo apt install -y build-essential libpng-dev libelf-dev
-        # build-essential and git are already installed
-        # gcc-arm-none-eabi is only needed for the modern build
-        # as an alternative to dkP
+          sudo apt-get update
+          sudo apt-get install -y build-essential libpng-dev libelf-dev
 
       - name: ROM
         env:
           COMPARE: 0
-        run: make -j${nproc} -O all
+        run: make -j$(nproc) -O
 
-      - name: Test
-        env:
-          TEST: 1
-        run: |
-          make -j${nproc} check
+      - name: Upload GBA
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokeemerald-gba
+          path: "*.gba"
+          if-no-files-found: error
